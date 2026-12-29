@@ -88,6 +88,8 @@ These are the nine points from the project brief.
 
 Keep Smart App Control on. If it blocks a package, use the versions in `backend/requirements.txt`.
 
+**Update, 29 December 2026:** Smart App Control now blocks PyTorch 2.16.0 on our computer too, although it allowed the same version the day before. The LSTM is unavailable there, and XGBoost keeps working. In the tests, the LSTM ones are skipped and three of the simulated vehicle fail. We did not find an allowed version yet, so use another computer to show both models.
+
 ## Run the tests yourself
 
 ```powershell
