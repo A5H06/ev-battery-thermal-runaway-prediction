@@ -20,7 +20,6 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 httpx = pytest.importorskip("httpx")
-pytest.importorskip("torch", reason="PyTorch is not installed")
 from backend.config import METRICS_DIR, READINGS_FILE  # noqa: E402
 
 TEST_FOLD = 1

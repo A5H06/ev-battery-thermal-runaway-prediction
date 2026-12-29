@@ -26,6 +26,7 @@ from torch import nn
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))    # the project folder
 from evaluation.scoring import HOLD_S, choose_threshold, reading_metrics, test_metrics  # noqa: E402
 from lstm_model.model import ThermalLSTM, predict_windows  # noqa: E402
+from lstm_model.network import save_networks  # noqa: E402
 from lstm_model.preprocessing import (METRICS_DIR, MIN_READINGS, MODEL_DIR, TARGETS, TRAIN_FOLDS,  # noqa: E402
                                       fit_scaler, load_training_rows, scale, to_channels, windows_for)
 
@@ -166,7 +167,9 @@ def main() -> None:
     models, scaler = fit_group(windows, rows[TARGETS].to_numpy(), settings, epochs)
     channels = to_channels(windows)
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
-    torch.save([model.state_dict() for model in models], MODEL_DIR / "lstm_model.pt")
+    weights = [model.state_dict() for model in models]
+    torch.save(weights, MODEL_DIR / "lstm_model.pt")
+    save_networks(weights, MODEL_DIR / "lstm_weights.npz")      # the same numbers, for predict.py
     config = {
         "settings": settings, "epochs": epochs, "networks": N_NETWORKS, "scaler": scaler,
         "min_readings": MIN_READINGS, "hold_seconds": HOLD_S,

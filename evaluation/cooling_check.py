@@ -19,11 +19,9 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))    # the project folder
 from evaluation.compare import LSTM, METRICS_DIR, OUTPUT, TEMP, XGB  # noqa: E402
 from evaluation.scoring import HOLD_S  # noqa: E402
-from lstm_model.model import predict_windows  # noqa: E402
 from lstm_model.predict import load_model  # noqa: E402
 from lstm_model.preprocessing import (READINGS_FILE, TARGETS, TEST_FOLD, load_rows, make_windows,  # noqa: E402
                                       windows_for)
-from lstm_model.train import fit_group  # noqa: E402
 from xgboost_model.preprocessing import MODEL_DIR, WARNING_TARGET, compute_features, load_data  # noqa: E402
 from xgboost_model.train import make_model  # noqa: E402
 
@@ -45,6 +43,9 @@ def cooling_row(experiment, name, temperature, alarm) -> dict:
 
 
 def main() -> None:
+    from lstm_model.model import predict_windows     # these two need PyTorch, cooling_row() does not
+    from lstm_model.train import fit_group
+
     readings = pd.read_csv(READINGS_FILE)
     readings = readings[readings["before_event"]]
     lstm_config, saved_networks = load_model()

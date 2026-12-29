@@ -67,7 +67,8 @@ drive.mount('/content/drive')
 | File | What to look for |
 |---|---|
 | `preprocessing.py` | `make_windows`: how the sequences are built. `fit_scaler`: why it sees training data only |
-| `model.py` | `forward`: the path from a window to two answers. `predict_windows`: how five networks are averaged |
+| `model.py` | `forward`: the path from a window to two answers, in PyTorch |
+| `network.py` | `run_network`: the same path as plain maths. The four gates (store, keep, new, show) are easy to see here. `predict_windows`: how five networks are averaged |
 | `train.py` | `fit`: the training loop and early stopping. `held_out_predictions`: how each fold is predicted by networks that never saw it |
 | `tune.py` | How 24 settings were compared, and why the best five were run three times |
 | `evaluate.py` | The final test |
@@ -103,9 +104,9 @@ Try these before the presentation:
 
 | Problem | What to do |
 |---|---|
-| `No module named 'torch'` | Run `pip install torch` |
+| `No module named 'torch'` | Only training needs it. Run `pip install torch` |
 | `No such file ... nist_features.csv` | Run commands from the project folder, and check that `datasets/` was copied |
-| `An Application Control policy has blocked this file` | Windows is blocking a library file. Leave that protection on and use Colab |
+| `An Application Control policy has blocked this file` | Windows is blocking a library file, usually PyTorch. Predictions and the app still work, because they do not use PyTorch. To train, leave that protection on and use Colab or another computer |
 | "This opens the test set" | That is a reminder in `evaluate.py`. The final test is already done, so you only need `--final` to reproduce it |
 | Your scores differ slightly from someone else's | Normal. Different computers and PyTorch versions give small differences |
 
@@ -122,5 +123,7 @@ Try these before the presentation:
 **Why average five networks?** One network's score changes with its random start. The average of five was better than every single one of them.
 
 **Why is the network so small?** Bigger ones did not score better. With only 60 training experiments, a large network mostly finds more to memorise.
+
+**Do you use PyTorch or NumPy?** Both. PyTorch trains the networks, because it works out how to change every number. A trained network is only a set of numbers, so predicting takes a few lines of NumPy. We checked that both give the same answers.
 
 **What are the limits?** All tests used single cells warmed by a heater in a lab. The results do not show how the model would do in a car, in a battery pack or after a crash.

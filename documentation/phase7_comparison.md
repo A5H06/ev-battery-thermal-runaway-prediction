@@ -87,6 +87,8 @@ With no added noise, XGBoost has fewer false alarms on these folds. From about 0
 
 New readings arrive once per second, so both are more than 50 times faster than needed.
 
+**Update, 29 December 2026:** these numbers were measured with the LSTM running in PyTorch. The app now needs PyTorch only for training. The LSTM predicts in NumPy, with the same answers. One prediction takes about 58 ms, against 19 ms with PyTorch when both are measured again under the same conditions. That is slower, but still about 17 times faster than needed. For using the models, the 610 MB library is no longer needed. For training, the table still holds.
+
 ## Where both models struggle
 
 - **Hot cells that were saved.** Eight saved cells passed 170 °C. After the hottest moment, their alarm typically stayed on for 2.5 minutes with XGBoost and 3 minutes with the LSTM, and for almost 8 minutes in the slowest case. In the 11 cooler cells it cleared within seconds. Surface temperature alone does not show clearly when a very hot cell has become safe.

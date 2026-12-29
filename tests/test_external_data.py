@@ -11,7 +11,6 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-pytest.importorskip("torch", reason="PyTorch is not installed")
 from fastapi.testclient import TestClient  # noqa: E402
 
 from backend.main import app  # noqa: E402

@@ -15,7 +15,7 @@ You need two programs:
 
 Then open a terminal in the project folder. In VS Code, use **Terminal > New Terminal**.
 
-**1. Install the Python packages.** Needed once, about 1 GB:
+**1. Install the Python packages.** Needed once, about 350 MB:
 
 ```powershell
 python -m pip install -r backend/requirements.txt
@@ -67,7 +67,7 @@ These are the nine points from the project brief.
 | 8. Clean environment | Passed, after fixing the XGBoost version described below |
 | 9. Commands | Listed above. Each was run on our computer |
 
-**Automatic tests:** 223 for Python and 10 for the dashboard. All pass. 77 of them were added after the clean environment test below: 6 for the [demo files](../demo_files/README.md), 33 for the [data from other laboratories](external_datasets.md) and 38 for the [simulated vehicle](simulated_vehicle.md). `tests/test_system.py` is new: it starts the real program with `run.py` and uses it over HTTP, as a browser does.
+**Automatic tests:** 225 for Python and 10 for the dashboard. All pass. 79 of them were added after the clean environment test below: 2 for predicting without PyTorch, 6 for the [demo files](../demo_files/README.md), 33 for the [data from other laboratories](external_datasets.md) and 38 for the [simulated vehicle](simulated_vehicle.md). `tests/test_system.py` is new: it starts the real program with `run.py` and uses it over HTTP, as a browser does.
 
 **In the browser, we also checked:**
 
@@ -88,7 +88,7 @@ These are the nine points from the project brief.
 
 Keep Smart App Control on. If it blocks a package, use the versions in `backend/requirements.txt`.
 
-**Update, 29 December 2026:** Smart App Control now blocks PyTorch 2.16.0 on our computer too, although it allowed the same version the day before. The LSTM is unavailable there, and XGBoost keeps working. In the tests, the LSTM ones are skipped and three of the simulated vehicle fail. We did not find an allowed version yet, so use another computer to show both models.
+**Update, 29 December 2026: the app no longer needs PyTorch.** Smart App Control suddenly blocked PyTorch for most of a day and then allowed it again, although its files had not changed. Without PyTorch, the LSTM was unavailable. The LSTM's predictions now run in NumPy (`lstm_model/network.py`) with the same trained numbers and the same answers. PyTorch is needed only to train the LSTM.
 
 ## Run the tests yourself
 

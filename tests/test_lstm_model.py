@@ -1,8 +1,9 @@
-"""Checks for the LSTM. Skipped if PyTorch is not installed or no model is saved yet.
+"""Checks for the LSTM. Only the comparison with PyTorch is skipped if PyTorch is missing or blocked.
     python -m pytest tests/test_lstm_model.py
 """
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -11,12 +12,11 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-pytest.importorskip("torch", reason="PyTorch is not installed")
 from lstm_model.predict import load_model, min_readings, predict, predict_series  # noqa: E402
 from lstm_model.preprocessing import (METRICS_DIR, MODEL_DIR, READINGS_FILE, ROOT, TEST_FOLD,  # noqa: E402
                                       load_rows, load_training_rows, make_windows, windows_for)
 
-needs_model = pytest.mark.skipif(not (MODEL_DIR / "lstm_model.pt").exists(), reason="Run train.py first")
+needs_model = pytest.mark.skipif(not (MODEL_DIR / "lstm_weights.npz").exists(), reason="Run train.py first")
 needs_results = pytest.mark.skipif(not (METRICS_DIR / "lstm_predictions.csv").exists(),
                                    reason="Run evaluate.py --final first")
 
@@ -79,6 +79,35 @@ def test_later_readings_do_not_change_earlier_predictions():
     pd.testing.assert_frame_equal(predict_series(original)[:400], predict_series(changed)[:400], atol=1e-6)
 
 
+# --- Predictions without PyTorch ---------------------------------------------------
+
+@needs_model
+def test_predictions_do_not_load_pytorch():
+    """Windows may block PyTorch. The app must keep working then."""
+    code = ("import sys; from lstm_model.predict import predict; import backend.main; "
+            "print(predict([25.0] * 60)['status'], 'torch' in sys.modules)")
+    run = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=True)
+    assert run.stdout.split() == ["Safe", "False"]
+
+
+@needs_model
+def test_numpy_and_pytorch_give_the_same_answers():
+    try:
+        import torch
+    except (ImportError, OSError) as error:
+        pytest.skip(f"PyTorch is missing or blocked: {error}")
+    from lstm_model.model import ThermalLSTM, predict_windows
+
+    config, networks = load_model()
+    s, originals = config["settings"], []
+    for weights in torch.load(MODEL_DIR / "lstm_model.pt", map_location="cpu", weights_only=True):
+        originals.append(ThermalLSTM(s["hidden"], s["layers"], s["dropout"]))
+        originals[-1].load_state_dict(weights)
+    windows = make_windows(temps(1), s["window"])
+    np.testing.assert_allclose(predict_windows(networks, windows, config["scaler"]),
+                               predict_windows(originals, windows, config["scaler"]), atol=1e-5)
+
+
 # --- Prediction function ----------------------------------------------------------
 
 @needs_model
@@ -116,5 +145,5 @@ def test_prediction_function_matches_the_evaluation():
     saved = pd.read_csv(METRICS_DIR / "lstm_predictions.csv").query("fold == @TEST_FOLD")
     for exp_id, group in saved.groupby("experiment_id"):
         series = predict_series(temps(exp_id)).set_index("second").loc[group["time_s"]]
-        np.testing.assert_allclose(series["probability_180s"], group["probability_warning"], atol=1e-4)
-        np.testing.assert_allclose(series["probability_60s"], group["probability_critical"], atol=1e-4)
+        np.testing.assert_allclose(series["probability_180s"], group["probability_warning"], atol=1e-5)
+        np.testing.assert_allclose(series["probability_60s"], group["probability_critical"], atol=1e-5)

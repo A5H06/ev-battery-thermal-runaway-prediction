@@ -10,7 +10,6 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-pytest.importorskip("torch", reason="PyTorch is not installed")
 from evaluation.compare import (KEYS, METRICS_DIR, OUTPUT, TARGET, count_alarms,  # noqa: E402
                                 false_alarms_at_recall, load_predictions)
 from evaluation.cooling_check import cooling_row  # noqa: E402

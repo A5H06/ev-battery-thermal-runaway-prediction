@@ -1,7 +1,7 @@
 """Predict ignition risk from surface temperatures. Used by the backend.
 
 predict() takes the same input and returns the same fields as the XGBoost version,
-so the backend can treat both models alike.
+so the backend can treat both models alike. PyTorch is not needed here, see network.py.
 
 Try it from the project folder:
     python lstm_model/predict.py
@@ -13,24 +13,17 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))    # the project folder
-from lstm_model.model import ThermalLSTM, predict_windows  # noqa: E402
+from lstm_model.network import load_networks, predict_windows  # noqa: E402
 from lstm_model.preprocessing import MODEL_DIR, READINGS_FILE, make_windows, to_channels  # noqa: E402
 
 
 @lru_cache(maxsize=1)
-def load_model() -> tuple[dict, list[ThermalLSTM]]:
+def load_model() -> tuple[dict, list[dict]]:
     """The settings and the networks. Their answers are averaged."""
     config = json.loads((MODEL_DIR / "model_config.json").read_text())
-    s = config["settings"]
-    models = []
-    for weights in torch.load(MODEL_DIR / "lstm_model.pt", map_location="cpu", weights_only=True):
-        model = ThermalLSTM(s["hidden"], s["layers"], s["dropout"])
-        model.load_state_dict(weights)
-        models.append(model.eval())
-    return config, models
+    return config, load_networks(MODEL_DIR / "lstm_weights.npz")
 
 
 def min_readings() -> int:

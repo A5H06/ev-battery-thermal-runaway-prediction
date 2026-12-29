@@ -22,13 +22,15 @@ python -m pytest tests
 | File | Purpose |
 |---|---|
 | `lstm_model/preprocessing.py` | Loads readings, makes sliding windows, scales them |
-| `lstm_model/model.py` | The network, and the averaging of several networks |
+| `lstm_model/model.py` | The network in PyTorch, for training |
+| `lstm_model/network.py` | The same network in NumPy, for predicting. It also averages the five networks |
 | `lstm_model/tune.py` | Search for settings. Uses folds 2 to 5 only |
 | `lstm_model/train.py` | Early stopping, alarm levels, final training. Uses folds 2 to 5 only |
 | `lstm_model/evaluate.py` | Test set and rotation results |
 | `lstm_model/plots.py` | Four charts in `documentation/figures/` |
 | `lstm_model/predict.py` | `predict(temperatures)`, with the same input and output as the XGBoost version |
-| `lstm_model/saved_model/lstm_model.pt` | The five trained networks |
+| `lstm_model/saved_model/lstm_model.pt` | The five trained networks, as PyTorch saves them |
+| `lstm_model/saved_model/lstm_weights.npz` | The same numbers for NumPy. `predict.py` uses this file |
 | `lstm_model/saved_model/model_config.json` | Settings, scaler, alarm levels and training experiments |
 | `evaluation/metrics/lstm_*` | Tuning table, training history, results and every prediction |
 
@@ -48,6 +50,12 @@ python -m pytest tests
 | Warning status | Risk score at or above the alarm level for 5 seconds in a row |
 
 **Why five networks?** One network's validation log loss ranged from 0.198 to 0.211, depending only on its random start. The average of all five scored 0.192. A learning rate that falls during training was also tried and did not help. Both decisions were made on the validation folds, before the test set was opened.
+
+## Predicting without PyTorch
+
+PyTorch trains the networks. To use them, the app needs only their 1,314 numbers each and a few lines of maths, which `network.py` does in NumPy. We added this because Windows blocked PyTorch on our computer for most of 29 December 2026.
+
+**The model did not change.** On all 9,941 test readings, the answers equal the saved ones from PyTorch to 5 decimals, and every alarm is the same. The results below stay valid.
 
 ## Results
 

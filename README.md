@@ -66,7 +66,7 @@ Measured on 75 lab experiments from NIST. In 56 of them the cell ignited, and in
 3. **Alert rules:** an alarm counts only after 5 readings in a row. This avoids alarms from a single odd value.
 4. **Dashboard:** shows the alert, the risk score from 0 to 100, charts, and the reasons for XGBoost's prediction.
 
-**Built with** Python, XGBoost, PyTorch, FastAPI, SQLite, React, Vite and Recharts.
+**Built with** Python, XGBoost, PyTorch (for training the LSTM), NumPy, FastAPI, SQLite, React, Vite and Recharts.
 
 ## Set it up
 
@@ -93,7 +93,7 @@ Without Git, click **Code > Download ZIP** at the top of the GitHub page. Unpack
 
 **3. Install the Python packages**
 
-Needed once, about 1 GB:
+Needed once, about 350 MB:
 
 ```powershell
 python -m pip install -r backend/requirements.txt
@@ -140,11 +140,11 @@ The backend also has a page where you can try each request: <http://127.0.0.1:80
 | "Node.js was not found" | Install Node.js, then open a new terminal |
 | "Port 8000 is used by another program" | Run `python run.py --port 8001` |
 | "The backend is not running" | Run `python run.py` again. The page reconnects by itself |
-| One model is unavailable: "A Python package is missing or blocked" | Run step 3 again. If that does not help, Windows Smart App Control may be blocking the package. This happened to us with PyTorch, which the LSTM needs. Keep that protection on. The other model keeps working, or you can use another computer |
+| One model is unavailable: "A Python package is missing or blocked" | Run step 3 again. If that does not help, Windows Smart App Control may be blocking the package. Keep that protection on. The other model keeps working, or you can use another computer |
 
 ## Train the models again
 
-This is optional. It replaces the saved models and results.
+This is optional. It replaces the saved models and results. Install the extra packages first:
 
 ```powershell
 python -m pip install -r backend/requirements.txt -r requirements.txt
@@ -160,7 +160,11 @@ python xgboost_model/train.py
 python xgboost_model/evaluate.py
 ```
 
-**LSTM,** two to five minutes:
+**LSTM,** two to five minutes. Only this part needs PyTorch, about 610 MB:
+
+```powershell
+python -m pip install -r lstm_model/requirements.txt
+```
 
 ```powershell
 python lstm_model/train.py
@@ -174,7 +178,7 @@ The notebooks [xgboost_model/training.ipynb](xgboost_model/training.ipynb) and [
 
 ## Run the tests
 
-There are 223 tests for Python and 10 for the dashboard. The Python tests need the extra packages from the section above.
+There are 225 tests for Python and 10 for the dashboard. The Python tests need the extra packages from the section above.
 
 ```powershell
 python -m pytest tests
@@ -186,7 +190,7 @@ Start the project once before the dashboard's tests, because that downloads its 
 npm.cmd --prefix frontend test
 ```
 
-If PyTorch is missing or blocked, the LSTM tests are skipped and three tests of the simulated vehicle fail.
+One test compares our LSTM predictions with PyTorch. It is skipped if PyTorch is missing or blocked.
 
 ## Project folders
 

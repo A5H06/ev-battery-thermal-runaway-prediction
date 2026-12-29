@@ -11,7 +11,6 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-pytest.importorskip("torch", reason="PyTorch is not installed")
 from fastapi.testclient import TestClient  # noqa: E402
 
 from backend import config  # noqa: E402

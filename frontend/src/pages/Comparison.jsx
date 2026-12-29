@@ -203,7 +203,7 @@ export default function Comparison() {
           </Card>
         )}
         {data.speed.XGBoost && (
-          <Card title="Computing power" subtitle="Measured on the project laptop, without a graphics card">
+          <Card title="Computing power" subtitle="Measured on the project laptop, without a graphics card. The LSTM ran in PyTorch here. The app now needs PyTorch only for training.">
             <div className="table-scroll"><table>
               <thead><tr><th>Cost</th><th>XGBoost</th><th>LSTM</th></tr></thead>
               <tbody>{COSTS.map(([key, label, show]) => (

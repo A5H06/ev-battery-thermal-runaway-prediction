@@ -3,6 +3,7 @@ import numpy as np
 import torch
 from torch import nn
 
+from lstm_model import network
 from lstm_model.preprocessing import scale
 
 
@@ -29,6 +30,8 @@ class ThermalLSTM(nn.Module):
 
 def predict_windows(models: list[ThermalLSTM], windows: np.ndarray, scaler: dict) -> np.ndarray:
     """Average probability from all networks, one row per window: [within 180 s, within 60 s]."""
+    if isinstance(models[0], dict):             # the saved networks, from predict.load_model()
+        return network.predict_windows(models, windows, scaler)
     device = next(models[0].parameters()).device
     parts = []
     with torch.no_grad():
