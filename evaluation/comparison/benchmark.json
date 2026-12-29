@@ -1,0 +1,20 @@
+{
+  "XGBoost": {
+    "median_prediction_ms": 14.7,
+    "slowest_5_percent_ms": 16.4,
+    "start_up_s": 3.3,
+    "memory_mb": 292,
+    "final_training_s": 0.2,
+    "saved_model_kb": 220,
+    "library_mb": 59
+  },
+  "LSTM": {
+    "median_prediction_ms": 18.9,
+    "slowest_5_percent_ms": 19.6,
+    "start_up_s": 1.8,
+    "memory_mb": 293,
+    "final_training_s": 19.9,
+    "saved_model_kb": 38,
+    "library_mb": 610
+  }
+}

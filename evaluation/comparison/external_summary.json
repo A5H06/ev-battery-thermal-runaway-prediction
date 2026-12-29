@@ -1,0 +1,20 @@
+{
+  "lstm": {
+    "tests": 26,
+    "tests_with_alarm_before_runaway": 26,
+    "median_warning_lead_s": 458.5,
+    "median_critical_lead_s": 432.0,
+    "shortest_critical_lead_s": 288.0,
+    "first_critical_within_60s": 0,
+    "share_of_alarm_readings_within_180s": 0.3883172917358115
+  },
+  "xgboost": {
+    "tests": 26,
+    "tests_with_alarm_before_runaway": 26,
+    "median_warning_lead_s": 434.0,
+    "median_critical_lead_s": 374.5,
+    "shortest_critical_lead_s": 220.0,
+    "first_critical_within_60s": 0,
+    "share_of_alarm_readings_within_180s": 0.40077186963979416
+  }
+}

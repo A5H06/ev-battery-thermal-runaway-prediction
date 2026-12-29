@@ -1,0 +1,9 @@
+,XGBoost,LSTM
+recall,0.9381,0.9536
+precision,0.4808,0.3957
+false_alarm_rate,0.0696,0.1
+ignited_tests,56.0,56.0
+missed_events,0.0,0.0
+median_lead_time_s,88.5,98.5
+tests_with_60s_warning,44.0,51.0
+safe_tests_with_alarm,11.0,10.0

@@ -1,0 +1,31 @@
+comparison,metric,value,low,high,could_be_luck
+LSTM minus XGBoost,accuracy,-0.0062,-0.0163,0.002,True
+LSTM minus XGBoost,precision,-0.0136,-0.0363,0.0074,True
+LSTM minus XGBoost,recall,-0.0062,-0.0166,0.0049,True
+LSTM minus XGBoost,f1,-0.0114,-0.0287,0.0023,True
+LSTM minus XGBoost,false_alarm_rate,0.0062,-0.0047,0.0184,True
+LSTM minus XGBoost,roc_auc,-0.0016,-0.0058,0.0027,True
+LSTM minus XGBoost,pr_auc,-0.0003,-0.0216,0.0225,True
+LSTM minus XGBoost,median_lead_time_s,-6.5,-21.7875,7.0,True
+LSTM minus XGBoost,share_of_cooling_time_in_alarm,0.0448,-0.0169,0.1164,True
+LSTM minus XGBoost,separate_alarms_per_test,-1.1467,-1.6337,-0.713,False
+XGBoost minus Temperature alarm,accuracy,0.089,0.0634,0.1161,False
+XGBoost minus Temperature alarm,precision,0.1641,0.1221,0.2053,False
+XGBoost minus Temperature alarm,recall,-0.0177,-0.0443,0.0072,True
+XGBoost minus Temperature alarm,f1,0.1211,0.0841,0.1567,False
+XGBoost minus Temperature alarm,false_alarm_rate,-0.1145,-0.1454,-0.0844,False
+XGBoost minus Temperature alarm,roc_auc,0.0537,0.0324,0.0762,False
+XGBoost minus Temperature alarm,pr_auc,0.2127,0.1267,0.297,False
+XGBoost minus Temperature alarm,median_lead_time_s,-11.5,-26.2625,7.0,True
+XGBoost minus Temperature alarm,share_of_cooling_time_in_alarm,-0.327,-0.4307,-0.2292,False
+XGBoost minus Temperature alarm,separate_alarms_per_test,1.5733,1.0267,2.1543,False
+LSTM minus Temperature alarm,accuracy,0.0828,0.0617,0.1044,False
+LSTM minus Temperature alarm,precision,0.1505,0.1192,0.182,False
+LSTM minus Temperature alarm,recall,-0.0238,-0.049,0.0016,True
+LSTM minus Temperature alarm,f1,0.1096,0.0791,0.1381,False
+LSTM minus Temperature alarm,false_alarm_rate,-0.1083,-0.1324,-0.0849,False
+LSTM minus Temperature alarm,roc_auc,0.052,0.0327,0.0734,False
+LSTM minus Temperature alarm,pr_auc,0.2124,0.1285,0.2983,False
+LSTM minus Temperature alarm,median_lead_time_s,-18.0,-32.0,2.025,True
+LSTM minus Temperature alarm,share_of_cooling_time_in_alarm,-0.2822,-0.3894,-0.184,False
+LSTM minus Temperature alarm,separate_alarms_per_test,0.4267,0.2463,0.6267,False

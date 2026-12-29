@@ -1,0 +1,31 @@
+model,metric,value,low,high
+XGBoost,accuracy,0.8975,0.867,0.9238
+XGBoost,precision,0.6657,0.5674,0.7663
+XGBoost,recall,0.9403,0.9167,0.9613
+XGBoost,f1,0.7795,0.7068,0.8451
+XGBoost,false_alarm_rate,0.1127,0.0811,0.1472
+XGBoost,roc_auc,0.9678,0.9549,0.978
+XGBoost,pr_auc,0.8638,0.7934,0.9206
+XGBoost,median_lead_time_s,198.5,180.5,217.5
+XGBoost,share_of_cooling_time_in_alarm,0.3277,0.1778,0.4763
+XGBoost,separate_alarms_per_test,2.5867,2.0267,3.1543
+LSTM,accuracy,0.8913,0.8634,0.9178
+LSTM,precision,0.6522,0.5529,0.7522
+LSTM,recall,0.9341,0.9097,0.9563
+LSTM,f1,0.7681,0.6924,0.8344
+LSTM,false_alarm_rate,0.119,0.0858,0.1529
+LSTM,roc_auc,0.9661,0.9525,0.9774
+LSTM,pr_auc,0.8635,0.7908,0.9207
+LSTM,median_lead_time_s,192.0,178.0,207.575
+LSTM,share_of_cooling_time_in_alarm,0.3724,0.1892,0.5477
+LSTM,separate_alarms_per_test,1.44,1.2597,1.64
+Temperature alarm,accuracy,0.8085,0.7666,0.8502
+Temperature alarm,precision,0.5016,0.4101,0.5993
+Temperature alarm,recall,0.9579,0.9379,0.9773
+Temperature alarm,f1,0.6585,0.575,0.7358
+Temperature alarm,false_alarm_rate,0.2272,0.1791,0.2721
+Temperature alarm,roc_auc,0.9141,0.8864,0.9412
+Temperature alarm,pr_auc,0.6511,0.5427,0.7655
+Temperature alarm,median_lead_time_s,210.0,186.6625,223.5
+Temperature alarm,share_of_cooling_time_in_alarm,0.6546,0.4858,0.8033
+Temperature alarm,separate_alarms_per_test,1.0133,0.9733,1.0533

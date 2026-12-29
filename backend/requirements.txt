@@ -1,0 +1,10 @@
+# Everything needed to run the project with: python run.py
+# These exact versions were tested together. Newer ones may be blocked by Windows Smart App Control.
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.9.0
+xgboost==3.4.1
+torch==2.16.0
+fastapi==0.143.3
+uvicorn==0.40.0
+python-multipart==0.0.32

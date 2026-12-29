@@ -1,0 +1,9 @@
+# Code and documents: Git handles the line endings of each computer.
+* text=auto
+
+# Data and trained models: keep every byte exactly as it is.
+datasets/** -text
+demo_files/** -text
+evaluation/** -text
+xgboost_model/** -text
+lstm_model/** -text
