@@ -46,9 +46,19 @@ Measured on 75 lab experiments from NIST. In 56 of them the cell ignited, and in
 ## How it works
 
 ```
-                              +--> XGBoost: temperature, heating rate --+
-Temperature      --> Checks --+                                         +--> Alert rules --> Dashboard
-once per second               +--> LSTM: the last 60 temperatures ------+
+        Temperature, once per second
+                     |
+                  Checks
+             ________|________
+            |                 |
+         XGBoost             LSTM
+     temperature and       the last 60
+      heating rate        temperatures
+            |_________________|
+                     |
+                Alert rules
+                     |
+                 Dashboard
 ```
 
 1. **Checks:** missing values, text and gaps in time are refused with a reason. Nothing is filled in.
