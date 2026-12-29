@@ -45,14 +45,10 @@ Measured on 75 lab experiments from NIST. In 56 of them the cell ignited, and in
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Temperature<br>once per second] --> B[Checks]
-    B --> C[XGBoost<br>temperature and heating rate]
-    B --> D[LSTM<br>last 60 readings]
-    C --> E[Alert rules]
-    D --> E
-    E --> F[Dashboard]
+```
+                              +--> XGBoost: temperature, heating rate --+
+Temperature      --> Checks --+                                         +--> Alert rules --> Dashboard
+once per second               +--> LSTM: the last 60 temperatures ------+
 ```
 
 1. **Checks:** missing values, text and gaps in time are refused with a reason. Nothing is filled in.
